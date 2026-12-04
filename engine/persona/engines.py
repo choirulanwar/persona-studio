@@ -182,6 +182,7 @@ def cloak_progress() -> Iterator[None]:
 
 def install_cloak(attempts: int = 3) -> bool:
     from cloakbrowser.download import ensure_binary
+    last_error = ""
     for i in range(1, attempts + 1):
         try:
             with cloak_progress():
@@ -189,8 +190,12 @@ def install_cloak(attempts: int = 3) -> bool:
             emit("cloak", "done")
             return True
         except Exception as e:  # noqa: BLE001 - retry
+            last_error = str(e).splitlines()[0][:200] or last_error
             print(f"Download attempt {i} of {attempts} failed: {e}", flush=True)
-    emit("cloak", "error", error="the download kept failing; check your connection and try again")
+    # A missing license key and a dead connection both land here; show the real
+    # reason instead of a generic network message.
+    emit("cloak", "error", error=last_error or
+         "the download kept failing; check your connection and try again")
     return False
 
 

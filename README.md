@@ -165,6 +165,11 @@ window and opens http://localhost:8787; keep that window open, close it to stop.
 Built for Intel Macs running Ventura or newer. Apple Silicon users should run
 from source (below) for now.
 
+On Ventura, the bundled Playwright/Patchright are pinned to Chromium 149 (the
+last build Playwright installs there; 1.62+ requires macOS 14). CloakBrowser
+uses its own Chromium and needs a free license key on first launch — if its
+download fails, check `~/.persona/logs/_engine-cloak.log` for the claim link.
+
 ## Quick start
 
 **Prerequisites:** [Python 3.9+](https://www.python.org/downloads/) and (for the
