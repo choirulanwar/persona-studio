@@ -156,6 +156,15 @@ The app bundles the Playwright, Patchright and CloakBrowser engines. Camoufox
 needs an install from source (below). `PersonaStudio.exe` also works as the
 CLI: `PersonaStudio.exe list`, `PersonaStudio.exe launch <profile>`.
 
+### macOS (Intel)
+
+Grab **`PersonaStudio-<version>-macos-x64.zip`** from the same release, unzip
+it, and right-click **Persona Studio** → **Open** the first time (the build is
+ad-hoc signed, not notarized). It starts the engine and dashboard in a Terminal
+window and opens http://localhost:8787; keep that window open, close it to stop.
+Built for Intel Macs running Ventura or newer. Apple Silicon users should run
+from source (below) for now.
+
 ## Quick start
 
 **Prerequisites:** [Python 3.9+](https://www.python.org/downloads/) and (for the
