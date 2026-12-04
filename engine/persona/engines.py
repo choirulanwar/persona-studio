@@ -71,6 +71,13 @@ def _playwright_browsers_dir() -> Path:
     return Path.home() / ".cache" / "ms-playwright"
 
 
+def playwright_browsers_dir() -> Path:
+    """Where Playwright's browsers live. Frozen apps must pass this to the
+    driver: Playwright otherwise assumes a .local-browsers dir inside the
+    bundle, while the installer downloads into this cache (see packaging/entry.py)."""
+    return _playwright_browsers_dir()
+
+
 def chromium_ready() -> bool:
     d = _playwright_browsers_dir()
     return d.is_dir() and any(p.name.startswith("chromium-") for p in d.iterdir())
