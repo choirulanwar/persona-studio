@@ -10,7 +10,8 @@ from PyInstaller.utils.hooks import collect_all, collect_data_files, collect_sub
 
 ROOT = SPECPATH + "/.."
 VERSION = re.search(r'^__version__ = "([^"]+)"',
-                    Path(ROOT, "engine/persona/__init__.py").read_text()).group(1)
+                    Path(ROOT, "engine/persona/__init__.py").read_text(),
+                    re.M).group(1)
 
 datas = [(ROOT + "/dashboard/dist", "dashboard")]
 # Non-Python files inside the package (the traffic saver's extension).
